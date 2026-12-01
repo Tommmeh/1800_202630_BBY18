@@ -192,8 +192,9 @@
     padding: 15px 5%;
 }
 
-.navbar-logo img {
-    width: 180px;
+/* Logo */
+.navbar-logo {
+    width: 250px;
     height: auto;
     display: block;
 }
@@ -240,12 +241,7 @@
     gap: 20px;
 }
 
-/* Logo */
-.navbar-logo img {
-    width: 250px;
-    height: auto;
-    display: block;
-}
+
 
 /* Navigation links */
 .navbar-links {
