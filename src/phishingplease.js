@@ -1,3 +1,13 @@
+import { db, auth } from "./firebase.js";
+
+import {
+  doc,
+  getDoc,
+  setDoc
+} from "firebase/firestore";
+
+import { onAuthStateChanged } from "firebase/auth";
+
 // Phishing Please: keep the real emails, report the phish.
 
 const emails = [
@@ -137,7 +147,7 @@ function startTimer() {
 // pickedPhish: true = Report, false = Keep, null = time ran out
 function checkAnswer(pickedPhish) {
   clearInterval(countdown);
-  keepBtn.disabled = true; 
+  keepBtn.disabled = true;
   reportBtn.disabled = true;
 
   if (pickedPhish === null) {
@@ -186,4 +196,22 @@ startBtn.addEventListener("click", () => {
   updateScore();
   startBtn.hidden = true;
   showEmail();
+});
+
+// Add logout button to navbar
+onAuthStateChanged(auth, function (user) {
+    const navList = document.querySelector(".navbar-links");
+
+    if (!user || !navList) return;
+
+    const logoutBtn = document.createElement("button");
+    logoutBtn.textContent = "Log out";
+    logoutBtn.className = "btn phsh-logout position-absolute top-0 end-0 m-3";
+
+    logoutBtn.addEventListener("click", async function () {
+        await signOut(auth);
+        window.location.href = "index.html";
+    });
+
+    navList.after(logoutBtn);
 });

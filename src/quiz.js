@@ -242,6 +242,7 @@ async function completeQuest() {
                 let FoodAmount = (48 * 60 * 60 * 1000);
 
                 if (expiresAt + FoodAmount >= (Date.now() + (48 * 60 * 60 * 1000))) { expiresAt = Date.now() + (48 * 60 * 60 * 1000) }
+
                 else { expiresAt = expiresAt + FoodAmount }
                 HungerData = {
                     HungerAssignedAt: UserData.HungerAssignedAt,
@@ -266,16 +267,21 @@ async function loadQuests(user) {
 }
 
 
-// Wait until Firebase knows who is logged in
-onAuthStateChanged(auth, async (user) => {
-    if (!user) {
-        console.log("No user logged in. Quests not loaded.");
-        return;
-    }
 
-    try {
-        await loadQuests(user);
-    } catch (error) {
-        console.error("Error loading quests:", error);
-    }
+// Add logout button to navbar
+onAuthStateChanged(auth, function (user) {
+    const navList = document.querySelector(".navbar-links");
+
+    if (!user || !navList) return;
+
+    const logoutBtn = document.createElement("button");
+    logoutBtn.textContent = "Log out";
+    logoutBtn.className = "btn phsh-logout position-absolute top-0 end-0 m-3";
+
+    logoutBtn.addEventListener("click", async function () {
+        await signOut(auth);
+        window.location.href = "index.html";
+    });
+
+    navList.after(logoutBtn);
 });
