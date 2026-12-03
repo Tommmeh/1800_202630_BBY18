@@ -147,7 +147,7 @@ async function getUserHunger(user) {
   console.log("Assigning new Hunger");
 
   const assignedAt = Date.now();
-  const expiresAt = assignedAt + (48 * 60 * 60 * 1000);
+  const expiresAt = assignedAt + (60 * 1000);
 
   const HungerData = {
     HungerAssignedAt: assignedAt,
@@ -162,7 +162,7 @@ async function getUserHunger(user) {
 
 
 
-
+globalThis.fishDead = false
 
 // Countdown timer based on the saved expiration time
 function startHunger(expiresAt, assignedAt) {
@@ -173,11 +173,51 @@ function startHunger(expiresAt, assignedAt) {
     let timeLeft = expiresAt - Date.now();
 
     if (timeLeft <= 0) {
-      console.log("Your fish starved.")
+      console.log("Your fish starved.");
+      document.querySelector("#disable_interaction").style.filter = "grayscale(100%) brightness(50%)";
+      document.querySelector("#disable_interaction").style.backgroundColor = "#e7e7e7";
+      document.querySelector("#death_text").style.zIndex = "10";
+      document.querySelector("#death_text").style.left = "10";
+      document.querySelector("#death_text").style.lineHeight = "75px";
+      document.querySelector("#death_text").style.marginTop = "-100px";
+      document.querySelector("#death_text").style.position = "fixed";
+      document.querySelector("#death_text").style.textAlign = "center";
+      document.querySelector("#death_text").style.top = "50%";
+      document.querySelector("#death_text").style.width = "100%";
+      document.querySelector("#death_text").style.backgroundColor = "rgb(0,0,0)";
+      document.querySelector("#death_text").style.display = "block";
+      document.querySelector("#death_text img").style.marginTop = "10px";
+      document.querySelector("#death_text img").style.filter = "grayscale(100%) brightness(80%)";
+      document.querySelector("#death_text p").style.fontSize = "3em";
+      document.querySelector("#death_text p").style.color = "red";
+      document.querySelector("#death_text p").style.padding = "0px";
+      document.querySelector("#death_text p").style.marging = "0px";
+      document.querySelector("#death_button").style.color = "white";
+      document.querySelector("#death_button").style.backgroundColor = "red";
+      document.querySelector("#fish").style.display = "none";
+      document.querySelector("#death_button").addEventListener("click", async () => {
+        const userRef = doc(db, "users", User_Id);
+
+        // Assign a new Hunger set if none exist or they expired
+        console.log("Assigning new Hunger");
+
+        const assignedAt = Date.now();
+        const expiresAt = assignedAt + (60 * 1000);
+
+        const HungerData = {
+          HungerAssignedAt: assignedAt,
+          HungerExpiresAt: expiresAt,
+        };
+
+        // Save quest information to the user's existing document
+        await setDoc(userRef, HungerData, { merge: true });
+
+        return HungerData;
+      });
       clearInterval(countdown);
       return;
     }
-    let BarWidth = Math.floor((Date.now() / expiresAt) * 100);
+    let BarWidth = Math.floor(((expiresAt - Date.now()) / (60 * 1000)) * 100);
     HungerBar.style.width = BarWidth + "%";
     let Age = (Date.now() - assignedAt)
     const days = Math.floor(Age / (1000 * 60 * 60 * 24));
@@ -210,7 +250,6 @@ async function loadHunger(user) {
 
 
 
-
 // Wait until Firebase knows who is logged in
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
@@ -223,6 +262,7 @@ onAuthStateChanged(auth, async (user) => {
   } catch (error) {
     console.error("Error loading Hunger:", error);
   }
+  globalThis.User_Id = user.uid
 });
 
 
