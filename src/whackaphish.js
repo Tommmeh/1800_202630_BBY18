@@ -1,3 +1,13 @@
+import { db, auth } from "./firebase.js";
+
+import {
+  doc,
+  getDoc,
+  setDoc
+} from "firebase/firestore";
+
+import { onAuthStateChanged } from "firebase/auth";
+
 // questions for when you hit a hook (same idea as thisorthat.js)
 const rounds = [
   {
@@ -105,8 +115,8 @@ holes.forEach((hole) => {
 
     if (currentThing === "fish") {
       score++;
-       speed = Math.max(minSpeed, speed - 100);
-       restartTimer();
+      speed = Math.max(minSpeed, speed - 100);
+      restartTimer();
       updateScore();
       feedback.textContent = "Got one!";
       feedback.className = "fs-5 text-success";
@@ -196,4 +206,119 @@ function winGame() {
   feedback.className = "fs-5 text-success";
   startBtn.textContent = "Play again";
   startBtn.hidden = false;
+  completeQuest();
 }
+
+// ---- (2) Connect it: "form, when you are submitted, run saveScore" ----
+
+// Get or assign quests for this user
+async function getUserQuests(user) {
+  const userRef = doc(db, "users", user.uid);
+  const userSnapshot = await getDoc(userRef);
+
+  const now = Date.now();
+
+  // Check if this user already has active quests
+  if (userSnapshot.exists()) {
+    const userData = userSnapshot.data();
+
+    if (
+      userData.assignedQuests &&
+      userData.questsExpiresAt &&
+      userData.questsExpiresAt > now
+    ) {
+      console.log("Loading saved quests");
+      return userData.assignedQuests;
+    }
+  }
+  // Save quest information to the user's existing document
+  await setDoc(userRef, questData, { merge: true });
+  return ("No Quest")
+}
+
+async function getUserHunger(user) {
+  const userRef = doc(db, "users", user.uid);
+  const userSnapshot = await getDoc(userRef);
+
+  const now = Date.now();
+
+  // Check if this user already has hunger
+  if (userSnapshot.exists()) {
+    const userData = userSnapshot.data();
+
+    if (
+      userData.HungerExpiresAt &&
+      userData.HungerExpiresAt > now
+    ) {
+      console.log("Loading saved hunger");
+      return userData;
+    }
+  }
+}
+
+async function completeQuest() {
+  if (loadedQuests != "No Quest") {
+    globalThis.questArray = []
+    loadedQuests.forEach((quest) => {
+      let questData = quest
+      if (quest.id == "quest_1" && quest.status != "Complete") {
+        questData.status = "Complete"
+
+        let expiresAt = UserData.HungerExpiresAt
+        let FoodAmount = (20 * 60 * 60 * 1000);
+
+        if (expiresAt + FoodAmount >= (Date.now() + (48 * 60 * 60 * 1000))) { expiresAt = Date.now() + (48 * 60 * 60 * 1000) }
+        else { expiresAt = expiresAt + FoodAmount }
+        HungerData = {
+          HungerAssignedAt: UserData.HungerAssignedAt,
+          HungerExpiresAt: expiresAt,
+        };
+      };
+      questArray.push(quest)
+      HungerData = {
+        assignedQuests: questArray
+      };
+    })
+    await setDoc(userRef, HungerData, { merge: true });
+  }
+}
+
+async function loadQuests(user) {
+
+  globalThis.loadedQuests = await getUserQuests(user);
+  globalThis.userRef = doc(db, "users", user.uid);
+  globalThis.UserData = await getUserHunger(user)
+  globalThis.HungerData = UserData
+}
+
+
+// Wait until Firebase knows who is logged in
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    console.log("No user logged in. Quests not loaded.");
+    return;
+  }
+
+  try {
+    await loadQuests(user);
+  } catch (error) {
+    console.error("Error loading quests:", error);
+  }
+})
+// Add logout button to navbar
+onAuthStateChanged(auth, function (user) {
+    const navList = document.querySelector(".navbar-links");
+
+    if (!user || !navList) return;
+
+    const logoutBtn = document.createElement("button");
+    logoutBtn.textContent = "Log out";
+    logoutBtn.className = "btn phsh-logout position-absolute top-0 end-0 m-3";
+
+    logoutBtn.addEventListener("click", async function () {
+        await signOut(auth);
+        window.location.href = "index.html";
+    });
+
+    navList.after(logoutBtn);
+});

@@ -18,9 +18,7 @@
         <div class="navbar-container">
 
             <!-- Centered logo -->
-            <a href="index.html" class="navbar-logo">
-                <img src="./images/School_of_Phish_Logo.png" alt="Phshing logo">
-            </a>
+            <img src="./images/School_of_Phish_Logo.png" alt="Phshing logo" class="navbar-logo">
 
             <!-- Navigation links -->
             <ul class="navbar-links">
@@ -39,7 +37,7 @@
 
             <div class="col-md-6">
                 <a href="account.html" class="text-decoration-none">
-                    <div class="card p-4 h-100">
+                    <div class="card p-4 h-100" id="account_info">
                         <h2>Account Information</h2>
                         <p>View and manage your profile and favourite games.</p>
                     </div>
@@ -48,7 +46,7 @@
 
             <div class="col-md-6">
                 <a href="accessibility.html" class="text-decoration-none">
-                    <div class="card p-4 h-100">
+                    <div class="card p-4 h-100" id="accessibility_settings">
                         <h2>Accessibility Settings</h2>
                         <p>Customize your viewing experience and Dark Mode.</p>
                     </div>
@@ -63,6 +61,7 @@
     <site-footer></site-footer>
 
     <script type="module" src="./src/profile.js"></script>
+    <script src="./src/accessibility.js"></script>
 </body>
 
 </html>
