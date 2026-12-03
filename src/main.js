@@ -168,7 +168,7 @@ async function getUserHunger(user) {
   console.log("Assigning new Hunger");
 
   const assignedAt = Date.now();
-  const expiresAt = assignedAt + (1 * 60 * 1000);
+  const expiresAt = assignedAt + (4 * 60 * 1000);
 
   const HungerData = {
     HungerAssignedAt: assignedAt,
@@ -239,7 +239,7 @@ function startHunger(expiresAt, assignedAt) {
       clearInterval(countdown);
       return;
     }
-    let BarWidth = Math.floor(((expiresAt - Date.now()) / (60 * 1000)) * 100);
+    let BarWidth = Math.floor(((expiresAt - Date.now()) / (4 * 60 * 1000)) * 100);
     HungerBar.style.width = BarWidth + "%";
     let Age = (Date.now() - assignedAt)
     const days = Math.floor(Age / (1000 * 60 * 60 * 24));
