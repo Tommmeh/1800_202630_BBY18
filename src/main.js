@@ -275,6 +275,7 @@ async function loadHunger(user) {
 // Wait until Firebase knows who is logged in
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
+    location.href = "index.html";
     console.log("No user logged in. Hunger not loaded.");
     return;
   }

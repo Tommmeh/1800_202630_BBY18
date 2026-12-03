@@ -64,7 +64,8 @@ async function displayGames() {
 
 onAuthStateChanged(auth, async function (user) {
     if (!user) {
-        location.href = "index.html";
+        displayGames();
+
     } else {
         currentUser = user;
 
