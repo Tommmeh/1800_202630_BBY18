@@ -119,7 +119,7 @@ async function completeQuest() {
         questArray.push(questData)
 
         let expiresAt = UserData.HungerExpiresAt
-        let FoodAmount = (48 * 60 * 60 * 1000);
+        let FoodAmount = (10 * 60 * 60 * 1000);
 
         if (expiresAt + FoodAmount >= (Date.now() + (48 * 60 * 60 * 1000))) { expiresAt = Date.now() + (48 * 60 * 60 * 1000) }
         else { expiresAt = expiresAt + FoodAmount }

@@ -137,7 +137,7 @@ function startTimer() {
 // pickedPhish: true = Report, false = Keep, null = time ran out
 function checkAnswer(pickedPhish) {
   clearInterval(countdown);
-  keepBtn.disabled = true; 
+  keepBtn.disabled = true;
   reportBtn.disabled = true;
 
   if (pickedPhish === null) {
@@ -171,6 +171,7 @@ function endGame() {
   feedback.textContent += ` Game over! You sorted ${score} / ${deck.length} correctly.`;
   startBtn.textContent = "Play again";
   startBtn.hidden = false;
+  completeQuest();
 }
 
 keepBtn.addEventListener("click", () => checkAnswer(false));
@@ -186,4 +187,101 @@ startBtn.addEventListener("click", () => {
   updateScore();
   startBtn.hidden = true;
   showEmail();
+});
+
+// ---- (2) Connect it: "form, when you are submitted, run saveScore" ----
+
+// Get or assign quests for this user
+async function getUserQuests(user) {
+  const userRef = doc(db, "users", user.uid);
+  const userSnapshot = await getDoc(userRef);
+
+  const now = Date.now();
+
+  // Check if this user already has active quests
+  if (userSnapshot.exists()) {
+    const userData = userSnapshot.data();
+
+    if (
+      userData.assignedQuests &&
+      userData.questsExpiresAt &&
+      userData.questsExpiresAt > now
+    ) {
+      console.log("Loading saved quests");
+      return userData.assignedQuests;
+    }
+  }
+  // Save quest information to the user's existing document
+  await setDoc(userRef, questData, { merge: true });
+  return ("No Quest")
+}
+
+async function getUserHunger(user) {
+  const userRef = doc(db, "users", user.uid);
+  const userSnapshot = await getDoc(userRef);
+
+  const now = Date.now();
+
+  // Check if this user already has hunger
+  if (userSnapshot.exists()) {
+    const userData = userSnapshot.data();
+
+    if (
+      userData.HungerExpiresAt &&
+      userData.HungerExpiresAt > now
+    ) {
+      console.log("Loading saved hunger");
+      return userData;
+    }
+  }
+}
+
+async function completeQuest() {
+  if (loadedQuests != "No Quest") {
+    globalThis.questArray = []
+    loadedQuests.forEach((quest) => {
+      let questData = quest
+      if (quest.id == "quest_1" && quest.status != "Complete") {
+        questData.status = "Complete"
+
+        let expiresAt = UserData.HungerExpiresAt
+        let FoodAmount = (20 * 60 * 60 * 1000);
+
+        if (expiresAt + FoodAmount >= (Date.now() + (48 * 60 * 60 * 1000))) { expiresAt = Date.now() + (48 * 60 * 60 * 1000) }
+        else { expiresAt = expiresAt + FoodAmount }
+        HungerData = {
+          HungerAssignedAt: UserData.HungerAssignedAt,
+          HungerExpiresAt: expiresAt,
+        };
+      };
+      questArray.push(quest)
+      HungerData = {
+        assignedQuests: questArray
+      };
+    })
+    await setDoc(userRef, HungerData, { merge: true });
+  }
+}
+
+async function loadQuests(user) {
+
+  globalThis.loadedQuests = await getUserQuests(user);
+  globalThis.userRef = doc(db, "users", user.uid);
+  globalThis.UserData = await getUserHunger(user)
+  globalThis.HungerData = UserData
+}
+
+
+// Wait until Firebase knows who is logged in
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    console.log("No user logged in. Quests not loaded.");
+    return;
+  }
+
+  try {
+    await loadQuests(user);
+  } catch (error) {
+    console.error("Error loading quests:", error);
+  }
 });
