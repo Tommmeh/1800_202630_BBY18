@@ -251,7 +251,7 @@ async function completeQuest() {
     globalThis.questArray = []
     loadedQuests.forEach((quest) => {
       let questData = quest
-      if (quest.id == "quest_1" && quest.status != "Complete") {
+      if (quest.id == "quest_3" && quest.status != "Complete") {
         questData.status = "Complete"
 
         let expiresAt = UserData.HungerExpiresAt
