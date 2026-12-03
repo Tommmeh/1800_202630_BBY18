@@ -561,3 +561,56 @@ html[data-bs-theme="dark"] {
     --secondary: #63B3D1;
     --accent: #B8DCEB;
 }
+
+/* ============================= */
+/* GAMES PAGE - DARK MODE */
+/* ============================= */
+
+html[data-bs-theme="dark"] .games-page h1 {
+    color: white;
+}
+
+html[data-bs-theme="dark"] .games-page section p {
+    color: #D6EAF2 !important;
+}
+
+/* Games container */
+html[data-bs-theme="dark"] .games-page .album {
+    background-color: transparent !important;
+}
+
+/* Inner games background */
+html[data-bs-theme="dark"] .games-page .album.bg-light {
+    background-color: rgba(10, 39, 61, 0.95) !important;
+    border-radius: 12px;
+}
+
+/* Individual game cards */
+html[data-bs-theme="dark"] .games-page .card {
+    background-color: #123B5D !important;
+    border: 1px solid #63B3D1;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Game card titles */
+html[data-bs-theme="dark"] .games-page .card-title {
+    color: white !important;
+}
+
+/* Game descriptions */
+html[data-bs-theme="dark"] .games-page .card-text {
+    color: #D6EAF2 !important;
+}
+
+/* Game difficulty text */
+html[data-bs-theme="dark"] .games-page .text-muted {
+    color: #B8DCEB !important;
+}
+
+/* Play game buttons */
+html[data-bs-theme="dark"] .games-page .game_button {
+    background-color: #087DCE;
+    border-color: #087DCE;
+    color: white;
+}

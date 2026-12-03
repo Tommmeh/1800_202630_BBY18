@@ -168,7 +168,7 @@ async function getUserHunger(user) {
   console.log("Assigning new Hunger");
 
   const assignedAt = Date.now();
-  const expiresAt = assignedAt + (48 * 60 * 60 * 1000);
+  const expiresAt = assignedAt + (1 * 60 * 1000);
 
   const HungerData = {
     HungerAssignedAt: assignedAt,
@@ -249,7 +249,7 @@ onAuthStateChanged(auth, async (user) => {
 
 // Add a Log out button to the nav (only when logged in)
 onAuthStateChanged(auth, (user) => {
-  const navList = document.querySelector(".nav");
+  const navList = document.querySelector(".navbar-links");
   if (!user || !navList) return;
 
   // 1. Make the button
