@@ -614,3 +614,15 @@ html[data-bs-theme="dark"] .games-page .game_button {
     border-color: #087DCE;
     color: white;
 }
+
+/* ============================= */
+/* PROFILE PAGE */
+/* ============================= */
+
+#account_info:hover {
+    background-color: var(--accent) ;
+}
+
+#accessibility_settings:hover {
+    background-color: var(--accent) ;
+}
