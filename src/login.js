@@ -1,6 +1,6 @@
 import { auth, db } from "./firebase.js";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { setDoc } from "firebase/firestore";
+import { setDoc, doc } from "firebase/firestore";
 
 const form = document.getElementById("login-form");
 form.addEventListener("submit", async (e) => {
@@ -8,8 +8,6 @@ form.addEventListener("submit", async (e) => {
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
 
-    const userRef = doc(db, "users", user.uid);
-    await setDoc(userRef, user.uid, {merge:true});
 
     signInWithEmailAndPassword(auth, email, password)
         .then(() => {
