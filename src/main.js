@@ -216,6 +216,7 @@ function startHunger(expiresAt, assignedAt) {
       document.querySelector("#death_button").style.color = "white";
       document.querySelector("#death_button").style.backgroundColor = "red";
       document.querySelector("#fish").style.display = "none";
+      document.querySelector(".navbar-links").inert = true;
       document.querySelector("#death_button").addEventListener("click", async () => {
         const userRef = doc(db, "users", User_Id);
 
@@ -233,7 +234,7 @@ function startHunger(expiresAt, assignedAt) {
         // Save quest information to the user's existing document
         await setDoc(userRef, HungerData, { merge: true });
 
-        return HungerData;
+        window.location.href = "homepage.html";
       });
       clearInterval(countdown);
       return;
