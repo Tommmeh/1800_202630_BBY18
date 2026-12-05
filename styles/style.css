@@ -1,1 +1,628 @@
+/* #disable_interaction {
+    filter: grayscale(100%) brightness(50%);
+    background-color: rgb(231, 231, 231);
+}
 
+#death_text {
+    z-index: 10;
+    left: 0;
+    line-height: 75px;
+    margin-top: -100px;
+    position: fixed;
+    text-align: center;
+    top: 50%;
+    width: 100%;
+    background-color: rgb(0, 0, 0);
+}
+
+#death_text img{
+    margin-top: 10px;
+    filter: grayscale(100%) brightness(80%);
+}
+
+#death_text p {
+    color: red;
+    font-size: 3em;
+    padding: 0px;
+    margin: 0px;
+}
+
+#death_button {
+    color: white;
+    background-color: red;
+} */
+
+/* Light mode colours */
+/* Light mode colours */
+
+:root {
+    --background: #EAF4F8;
+    --primary: #123B5D;
+    --secondary: #1F6E8C;
+    --accent: #63B3D1;
+}
+
+.tank {
+    width: 90%;
+    margin-left: 5%;
+    margin-top: 5%;
+    background-image: url("/images/ocean_bg.png");
+    background-size: cover;
+    aspect-ratio: 16/9;
+}
+
+#HungerBar {
+    height: 100%;
+    background-image: url("/images/fish_flakes.png");
+    background-size: contain;
+}
+
+#HungerBackground {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    background-color: #F3E1AD;
+    padding-top: 5px;
+    padding-bottom: 5px;
+
+}
+
+#BarFrame {
+    background-color: black;
+    aspect-ratio: 20/2;
+    padding: 3px;
+    flex-grow: 5;
+    margin-right: 10px;
+}
+
+.flipped {
+    transform: scaleX(-1);
+}
+
+#BarLabel {
+    display: flex;
+    height: 50px;
+    padding: 3px;
+    justify-content: center;
+    text-align: bottom;
+    flex-grow: 1;
+}
+
+#BarLabel b {
+    align-content: center;
+    font-size: 24px;
+}
+
+@media screen and (min-width: 992px) and (max-width: 1600px) {
+    #BarLabel b {
+        font-size: 30px;
+    }
+}
+
+/* Phsh Age Card */
+.fish-age-card {
+    width: fit-content;
+    max-width: 95%;
+    margin: 20px auto;
+    padding: 15px 30px;
+    background-color: var(--secondary);
+    border: 2px solid var(--accent);
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(18, 59, 93, 0.10);
+}
+
+/* Phsh Age heading */
+.fish-age-card h3 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--background);
+}
+
+/* Live age timer */
+.fish-age-card h2 {
+    font-size: 24px;
+    font-weight: bold;
+    white-space: nowrap;
+    margin-bottom: 5px;
+    color: var(--background);
+}
+
+/* Age description */
+.fish-age-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--background);
+}
+
+#fish {
+    width: 10%;
+    height: 10%;
+    position: relative;
+    background-image: url("/images/fish_bubbles.png");
+    background-size: cover;
+}
+
+/* Phshing navbar theme */
+.phsh-navbar {
+    background: var(--primary) !important;
+    background-color: var(--primary) !important;
+    border-bottom: 2px solid var(--secondary) !important;
+}
+
+.phsh-navbar .nav-link {
+    color: var(--accent) !important;
+}
+
+.phsh-navbar .nav-link:hover {
+    color: var(--accent) !important;
+}
+
+/* Logout button */
+.phsh-logout {
+    font-size: 16px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background-color: var(--secondary);
+    color: white;
+    border: 2px solid var(--accent);
+    font-weight: 600;
+}
+
+/* Logout button hover */
+.phsh-logout:hover {
+    background-color: var(--accent);
+    color: var(--primary);
+    border-color: var(--accent);
+}
+
+/* Navbar */
+.phsh-navbar {
+    background-color: var(--primary);
+    border-bottom: 2px solid var(--secondary);
+    width: 100%;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%;
+}
+
+/* Logo */
+.navbar-logo {
+    width: 250px;
+    height: auto;
+    display: block;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-links li {
+    list-style: none;
+}
+
+.navbar-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar-links a:hover {
+    color: var(--accent);
+}
+
+/* ============================= */
+/* PHSHING NAVBAR */
+/* ============================= */
+
+.phsh-navbar {
+    background-color: var(--primary);
+    border-bottom: 2px solid var(--secondary);
+    width: 100%;
+}
+
+.navbar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    gap: 20px;
+}
+
+
+
+/* Navigation links */
+.navbar-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.navbar-links li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Link styling */
+.navbar-links a {
+    color: white !important;
+    text-decoration: none !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.navbar-links a:hover {
+    color: var(--accent);
+}
+
+/* Phshing Logout Button */
+.phsh-logout {
+    font-size: 18px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    background-color: var(--secondary);
+    background-color: var(--secondary);
+    border: 2px solid var(--accent);
+    font-weight: 600;
+}
+
+.phsh-logout:hover {
+    background-color: var(--accent);
+    color: var(--primary);
+    border-color: var(--accent);
+}
+
+/* Global Phshing ocean theme */
+body {
+    background-color: var(--background);
+}
+
+/* Main headings */
+h1,
+h2,
+h3,
+h4 {
+    color: var(--primary);
+}
+
+/* Main content text */
+body {
+    color: var(--primary);
+}
+
+/* Global ocean background */
+body {
+    background-color: var(--background);
+    color: var(--primary);
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+}
+
+/* Background waves */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    left: -10%;
+    width: 120%;
+    pointer-events: none;
+    z-index: -1;
+    border-radius: 50% 50% 0 0;
+}
+
+/* First wave */
+body::before {
+    bottom: -120px;
+    height: 250px;
+    background-color: var(--secondary);
+    transform: rotate(-3deg);
+}
+
+/* Second wave */
+body::after {
+    bottom: -170px;
+    height: 250px;
+    background-color: var(--accent);
+    transform: rotate(3deg);
+}
+
+/* Quiz page theme */
+body>header.bg-dark {
+    background-color: var(--primary) !important;
+}
+
+body>header h1 {
+    color: white;
+}
+
+body>header a {
+    border-color: var(--accent);
+    color: white;
+}
+
+body>header a:hover {
+    background-color: var(--accent);
+    color: var(--primary);
+}
+
+/* Quiz card */
+body>main .card {
+    border: 1px solid var(--secondary);
+    border-radius: 16px;
+    background-color: var(--background);
+}
+
+/* Quiz heading */
+body>main h2 {
+    color: var(--primary);
+}
+
+/* Answer choices */
+#answer-options .form-check {
+    border-color: var(--secondary) !important;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+#answer-options .form-check:hover {
+    background-color: var(--background);
+    border-color: var(--accent) !important;
+}
+
+/* Radio buttons */
+#answer-options .form-check-input:checked {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+/* Quiz buttons */
+#submit-button {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+#submit-button:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+#next-button {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--primary);
+}
+
+#next-button:hover {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+    color: white;
+}
+
+/* Force quiz navbar to Phshing navy */
+body>header.bg-dark {
+    background-color: var(--primary) !important;
+}
+
+.quiz-back-link {
+    display: inline-block;
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.quiz-back-link:hover {
+    background-color: var(--secondary);
+    color: white;
+}
+
+/* This or That game page */
+.thisorthat-card {
+    max-width: 850px;
+    margin: 20px auto;
+    background: var(--background);
+    border: 1px solid var(--secondary);
+    border-radius: 20px;
+    padding: 35px !important;
+    box-shadow: 0 6px 20px rgba(18, 59, 93, 0.10);
+    position: relative;
+    z-index: 1;
+}
+
+/* Game title */
+.thisorthat-card h2 {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* Real link choices */
+#left-btn,
+#right-btn {
+    background-color: var(--background);
+    color: var(--primary);
+    border: 2px solid var(--secondary);
+    border-radius: 12px;
+    transition: 0.2s ease;
+}
+
+#left-btn:hover,
+#right-btn:hover {
+    background-color: var(--secondary);
+    border-color: var(--accent);
+    color: var(--primary);
+}
+
+/* Next button */
+#next-btn {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+    color: white;
+    border-radius: 10px;
+}
+
+#next-btn:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Game feedback and score */
+#feedback,
+#round-text,
+#score-text {
+    color: var(--primary);
+}
+
+/* Back to Games link */
+.quiz-back-link {
+    display: inline-block;
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+.quiz-back-link:hover {
+    background-color: var(--secondary);
+    color: white;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .thisorthat-card {
+        padding: 20px !important;
+    }
+
+    #left-btn,
+    #right-btn {
+        padding: 20px !important;
+        font-size: 1rem !important;
+    }
+}
+
+/* Whack-a-Phish */
+.phish-tank {
+    background-color: #7fd6ec;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.hole {
+    height: 100px;
+    font-size: 2.5rem;
+    background-color: var(--primary);
+    border-radius: 50%;
+}
+
+/* ============================= */
+/* GAMES PAGE BACKGROUND */
+/* ============================= */
+
+body.games-page {
+    background-image: url("../images/Gamespage-background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* Dark mode for the entire app */
+/* Choose dark mode colours that coordinate with your main palette
+   with good contrast for readability. */
+
+html[data-bs-theme="dark"] {
+    --background: #123B5D;
+    --primary: #1F6E8C;
+    --secondary: #63B3D1;
+    --accent: #B8DCEB;
+}
+
+/* ============================= */
+/* GAMES PAGE - DARK MODE */
+/* ============================= */
+
+html[data-bs-theme="dark"] .games-page h1 {
+    color: white;
+}
+
+html[data-bs-theme="dark"] .games-page section p {
+    color: #D6EAF2 !important;
+}
+
+/* Games container */
+html[data-bs-theme="dark"] .games-page .album {
+    background-color: transparent !important;
+}
+
+/* Inner games background */
+html[data-bs-theme="dark"] .games-page .album.bg-light {
+    background-color: rgba(10, 39, 61, 0.95) !important;
+    border-radius: 12px;
+}
+
+/* Individual game cards */
+html[data-bs-theme="dark"] .games-page .card {
+    background-color: #123B5D !important;
+    border: 1px solid #63B3D1;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Game card titles */
+html[data-bs-theme="dark"] .games-page .card-title {
+    color: white !important;
+}
+
+/* Game descriptions */
+html[data-bs-theme="dark"] .games-page .card-text {
+    color: #D6EAF2 !important;
+}
+
+/* Game difficulty text */
+html[data-bs-theme="dark"] .games-page .text-muted {
+    color: #B8DCEB !important;
+}
+
+/* Play game buttons */
+html[data-bs-theme="dark"] .games-page .game_button {
+    background-color: #087DCE;
+    border-color: #087DCE;
+    color: white;
+}
+
+/* ============================= */
+/* PROFILE PAGE */
+/* ============================= */
+
+#account_info:hover {
+    background-color: var(--accent) ;
+}
+
+#accessibility_settings:hover {
+    background-color: var(--accent) ;
+}

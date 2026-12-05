@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game page | School of Phish</title>
+    <link rel="icon" type="image/png" href="./images/phshing-logo.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+
+
+<body class="games-page">
+
+<!------------------------------>
+<!-- Your HTML Layout go here -->
+<!------------------------------>
+<!-- Stuff for body goes here -->
+
+<!-- Navbar -->
+<nav class="phsh-navbar">
+    <div class="navbar-container">
+
+        <!-- Centered logo -->
+        <img src="./images/School_of_Phish_Logo.png" alt="Phshing logo" class="navbar-logo">
+
+        <!-- Navigation links -->
+        <ul class="navbar-links">
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="gameslist.html">Games</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+
+    </div>
+</nav>
+
+<main>
+    <section class="pt-5 text-center container">
+        <div class="row lg:pb-">
+            <div class="lg:col-6 md:col-8 mx-auto">
+                <h1 class="fw-bold">Games</h1>
+                <p class="fs-lg fw-light fg-2">Play our fun minigames</p>
+            </div>
+        </div>
+    </section>
+    <div class="album py-3 bg-1">
+        <div class="container">
+
+            <div class="album py-5 bg-light">
+                <div class="container">
+
+
+                    <!-- Games Cards -->
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3" id="games-go-here">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Game Card Template -->
+            <template id="gameCardTemplate">
+                <div class="col">
+                    <div class="card shadow-sm h-100">
+
+                        <img class="card-img-top game-image" src="" alt="Game Thumbnail" height="225"
+                            style="object-fit: cover;">
+
+                        <i class="bi bi-heart text-danger fs-4 fav-btn position-absolute top-0 end-0 m-2" role="button"
+                            title="Favourite"></i>
+
+                        <div class="card-body d-flex flex-column">
+<<<<<<< HEAD
+                            <h5 class="card-title"></h5>
+                            <p class="card-text">Description</p>
+
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a href="quiz.html" class="game_button btn btn-primary btn-sm"></a>
+                                </div>
+                                <small class="text-muted">9 mins</small>
+                            </div>
+                        </div>
+=======
+
+                            <h5 class="card-title"></h5>
+
+                            <p class="card-text">Description</p>
+
+                            <div>
+                                <div class="btn-group">
+                                    <a href="quiz.html" class="game_button btn btn-primary btn-sm"></a>
+                                </div>
+                                <small class="text-muted"></small>
+                            </div>
+                        </div>
+                    </div>
+>>>>>>> fc8e93bb372fd11343efc3c19ed7cfcf2a857695
+
+                    </div>
+                </div>
+            </template>
+
+        </div>
+    </div>
+
+</main>
+
+<div class="container">
+    <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+        <div class="md:col-4 d-flex align-items-center"><a href="/"
+                class="mb-3 me-2 md:mb-0 fg-2 text-decoration-none lh-1" aria-label="Bootstrap"><svg class="bi"
+                    width="30" height="24" aria-hidden="true">
+                    <use href="#bootstrap"></use>
+                </svg></a><span class="mb-3 md:mb-0 fg-2">© 2026 Company, Inc</span></div>
+        <ul class="nav md:col-4 justify-content-end list-unstyled d-flex">
+            <li class="ms-3"><a class="fg-2" href="#" aria-label="Instagram"><svg class="bi" width="24" height="24"
+                        aria-hidden="true">
+                        <use href="#instagram"></use>
+                    </svg></a></li>
+            <li class="ms-3"><a class="fg-2" href="#" aria-label="Facebook"><svg class="bi" width="24" height="24">
+                        <use href="#facebook"></use>
+                    </svg></a></li>
+        </ul>
+    </footer>
+</div>
+
+<!---------------------------------------------->
+<!-- Your own JavaScript functions go here    -->
+<!---------------------------------------------->
+
+<!-- Link to scripts of your own -->
+<script type="module" src="./src/main.js"></script>
+<script type="module" src="./src/games.js"></script>
+<script src="./src/accessibility.js"></script>
+
+
+
+</body>
+
+</html>
