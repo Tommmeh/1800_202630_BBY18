@@ -132,8 +132,8 @@ async function getUserQuests(user) {
     const newQuests = await generateQuestSet();
 
     const assignedAt = Date.now();
-    const expiresAt = assignedAt + (1 * 60 * 1000);
-
+    const expiresAt = assignedAt + (2 * 24 * 60 * 60 * 1000);
+    
     const questData = {
         assignedQuests: newQuests,
         questsAssignedAt: assignedAt,
